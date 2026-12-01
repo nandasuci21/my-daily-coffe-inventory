@@ -59,7 +59,7 @@ Integrasi Sistem
 
 ## 👩‍💻 Pengembang
 
-Nama: [Isi Nama Kamu]  
+Nama: [Nanda Suci Anjani , Salsabila Dessy Amalia]  
 Program Studi: Sistem Informasi
 
 ---
