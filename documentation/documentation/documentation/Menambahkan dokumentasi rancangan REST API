@@ -1,0 +1,98 @@
+# Alur Sistem - My Daily Coffee Inventory
+
+## 1. Deskripsi
+
+Alur sistem menggambarkan tahapan proses kerja My Daily Coffee Inventory, mulai dari pengguna melakukan login hingga mengelola persediaan bahan baku dan melihat hasil prediksi kebutuhan stok.
+
+Sistem ini dirancang untuk membantu operasional kedai kopi agar pengelolaan persediaan menjadi lebih teratur dan mudah dipantau.
+
+## 2. Alur Login
+
+1. Pengguna membuka aplikasi My Daily Coffee Inventory.
+2. Pengguna memasukkan email dan password.
+3. Sistem memeriksa data login.
+4. Jika data benar, pengguna berhasil masuk ke halaman utama.
+5. Jika data salah, sistem menampilkan pesan kesalahan.
+
+## 3. Alur Pengelolaan Barang
+
+1. Admin membuka menu data barang.
+2. Sistem menampilkan daftar bahan baku dan perlengkapan.
+3. Admin dapat menambahkan data barang baru.
+4. Admin dapat mengubah informasi barang.
+5. Admin dapat menghapus data barang jika diperlukan.
+6. Sistem menyimpan perubahan ke database.
+
+## 4. Alur Transaksi Barang Masuk
+
+1. Admin membuka menu barang masuk.
+2. Admin memilih barang yang diterima.
+3. Admin memasukkan jumlah barang.
+4. Admin mengisi tanggal dan catatan transaksi.
+5. Sistem menyimpan transaksi.
+6. Sistem menambahkan jumlah barang ke stok saat ini.
+7. Sistem menampilkan informasi bahwa transaksi berhasil.
+
+## 5. Alur Transaksi Barang Keluar
+
+1. Admin membuka menu barang keluar.
+2. Admin memilih barang yang digunakan.
+3. Admin memasukkan jumlah barang yang keluar.
+4. Sistem memeriksa ketersediaan stok.
+5. Jika stok mencukupi, sistem menyimpan transaksi.
+6. Sistem mengurangi jumlah stok sesuai transaksi.
+7. Jika stok tidak mencukupi, sistem menampilkan pesan peringatan.
+
+## 6. Alur Notifikasi Stok Menipis
+
+1. Sistem memeriksa jumlah stok setiap barang.
+2. Sistem membandingkan stok saat ini dengan batas minimum stok.
+3. Jika stok sama dengan atau lebih rendah dari batas minimum, sistem memberikan notifikasi.
+4. Admin dapat melihat daftar barang yang perlu segera diisi kembali.
+
+## 7. Alur Prediksi Kebutuhan Stok
+
+1. Sistem mengumpulkan riwayat transaksi barang keluar.
+2. Data penggunaan barang diproses oleh komponen Machine Learning.
+3. Model Machine Learning menganalisis pola penggunaan barang.
+4. Sistem menghasilkan perkiraan kebutuhan stok.
+5. Hasil prediksi disimpan melalui backend.
+6. Pemilik usaha dapat melihat hasil prediksi dan rekomendasi pengadaan barang.
+
+## 8. Diagram Alur Sistem
+
+```mermaid id="8nv6wj"
+flowchart TD
+    A([Mulai]) --> B[Pengguna Membuka Aplikasi]
+    B --> C[Login]
+    C --> D{Login Berhasil?}
+    D -- Tidak --> C
+    D -- Ya --> E[Halaman Utama]
+
+    E --> F{Pilih Menu}
+    F --> G[Kelola Data Barang]
+    F --> H[Barang Masuk]
+    F --> I[Barang Keluar]
+    F --> J[Lihat Riwayat Stok]
+    F --> K[Lihat Notifikasi Stok]
+    F --> L[Lihat Prediksi Stok]
+
+    G --> M[(Database)]
+    H --> M
+    I --> M
+    J --> M
+    K --> M
+
+    M --> N[Data Riwayat Penggunaan]
+    N --> O[Proses Machine Learning]
+    O --> P[Hasil Prediksi Stok]
+    P --> L
+
+    L --> Q([Selesai])
+```
+
+## 9. Kesimpulan
+
+Alur sistem My Daily Coffee Inventory dirancang untuk mendukung proses pengelolaan persediaan secara terintegrasi. Admin dapat mengelola data dan transaksi stok, sedangkan pemilik usaha dapat memantau kondisi persediaan dan melihat prediksi kebutuhan barang.
+
+Integrasi backend, aplikasi mobile, database, dan Machine Learning diharapkan dapat membantu meningkatkan efisiensi pengelolaan persediaan My Daily Coffee.
